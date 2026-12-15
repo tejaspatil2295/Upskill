@@ -182,7 +182,7 @@ blockquote { margin: 0; padding: 10px 14px; background: var(--sunk); border-radi
     </div>
     <nav class="tabs" id="tabs" aria-label="Sections">
       <a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#dsa">DSA</a><a href="#design">System design</a>
-      <a href="#skills">Skills</a><a href="#videos">Videos</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#interview">Interview</a><a href="#resume">Resume &amp; LinkedIn</a>
+      <a href="#skills">Skills</a><a href="#videos">Videos</a><a href="#certs">Certifications</a><a href="#copilot">Copilot GH-300</a><a href="#projects">Projects</a><a href="#interview">Interview</a><a href="#resume">Resume &amp; LinkedIn</a>
     </nav>
   </div>
 </header>
@@ -711,6 +711,91 @@ const CERTS = [
   { tier: "Free", name: "GitHub Foundations / GitHub Actions", by: "GitHub", cost: "free for some learners, otherwise paid", prep: "1 week", why: "Easy badge for LinkedIn; check current pricing.", url: "https://resources.github.com/learn/certifications/" },
   { tier: "Free", name: "AWS Cloud Quest / Skill Builder badges", by: "Amazon Web Services", cost: "free", prep: "ongoing", why: "Free digital badges while you study for SAA.", url: "https://skillbuilder.aws/" },
   { tier: "Free", name: "DeepLearning.AI short-course certificates", by: "DeepLearning.AI", cost: "free", prep: "1–2 hrs each", why: "Quick GenAI credentials for LinkedIn alongside DocAsk.", url: "https://www.deeplearning.ai/short-courses/" },
+  { tier: "In progress", name: "GitHub Copilot (GH-300)", by: "Microsoft / GitHub", cost: "about US$99", prep: "4 weeks at 30–60 min a day", why: "You've started this one. Shows you use AI coding tools responsibly, which many JDs now ask for. Full plan in the Copilot GH-300 tab.", url: "https://learn.microsoft.com/credentials/certifications/github-copilot/" },
+];
+
+// ---------- GITHUB COPILOT (GH-300) ----------
+const GH = {
+  cert: "https://learn.microsoft.com/credentials/certifications/github-copilot/",
+  guide: "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300",
+  practice: "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/practice/assessment?assessment-type=practice&assessmentId=218035372&practice-assessment-type=certification",
+  sandbox: "https://aka.ms/examdemo",
+  p1: "https://learn.microsoft.com/en-us/training/paths/copilot/",
+  p2: "https://learn.microsoft.com/en-us/training/paths/gh-copilot-2/",
+  d: "https://docs.github.com/en/copilot/",
+};
+const GH_FACTS = [
+  ["Full name", "GitHub Copilot certification (exam GH-300), issued by Microsoft and GitHub"],
+  ["Level / audience", "Intermediate. Developers, DevOps engineers and tech managers who use Copilot day to day. No prerequisites."],
+  ["Format", "Proctored exam (online or test centre via Pearson VUE), 100 minutes, multiple-choice style with possible interactive items. Third-party sources say about 60–65 questions."],
+  ["Passing score", "700 out of 1000"],
+  ["Cost", "About US$99, varies by country. Check the price for India on the booking page before you pay."],
+  ["Languages", "English, Spanish, Portuguese (Brazil), Korean, Japanese"],
+  ["Renewal", "Free online renewal assessment on Microsoft Learn, open in the 6 months before it expires"],
+  ["Skills outline", "Current outline is dated 7 August 2026. Copilot changes fast, so re-check the study guide's change log before booking."],
+];
+const GH_DOMAINS = [
+  ["Use GitHub Copilot features", "25–30%", "IDE (inline suggestions, chat, agent mode, Edits), Copilot CLI, MCP, agent sessions and sub-agents, code review, Spaces, Spark, PR summaries, instructions and prompt files, chat commands, org policies, audit log, REST API for seats"],
+  ["Use GitHub Copilot responsibly", "15–20%", "Risks and limits of generative AI, ethical use, harms and mitigations, validating AI output"],
+  ["Understand Copilot data and architecture", "10–15%", "How data flows, how the prompt is built from context, proxy filtering and post-processing, the suggestion lifecycle, LLM limitations"],
+  ["Apply prompt engineering and context crafting", "10–15%", "Prompt structure and context, how Copilot picks context, zero-shot vs few-shot, chat history"],
+  ["Improve developer productivity with Copilot", "10–15%", "Generation, refactoring, docs, sample data, legacy modernisation, unit and integration tests, security and performance suggestions"],
+  ["Configure privacy, content exclusions and safeguards", "10–15%", "Content exclusions and editor settings, ownership of output, public code filter, troubleshooting suggestions and exclusions"],
+];
+// Daily plan: [title, core ~30 min, optional extra ~30 min, [label, url]]
+const GH_DAYS = [
+  // Week 1
+  ["Know the exam", "Read the study guide's skills list end to end, then take the free practice assessment cold to get a baseline score.", "Sign up for Copilot Free and install the GitHub Copilot extension in VS Code or IntelliJ.", ["Official study guide", GH.guide]],
+  ["What Copilot is and its plans", "Learn module: Introduction to GitHub Copilot. Note the differences between Free, Pro, Pro+, Business and Enterprise.", "Read the Plans page and write a one-line summary per plan in your notes.", ["Copilot Fundamentals Part 1", GH.p1]],
+  ["Responsible AI", "Learn module: Responsible AI with GitHub Copilot (Microsoft's six principles, risks, mitigations).", "Read GitHub's responsible-use page for Copilot Chat.", ["Responsible use: Chat", GH.d + "responsible-use/chat"]],
+  ["Copilot in the IDE", "Practise inline suggestions, next edit suggestions, Chat, slash commands (/explain, /fix, /tests), chat participants and #-variables on a Java project of yours.", "Go through the Chat cheat sheet and try every command once.", ["Chat cheat sheet", GH.d + "reference/chat-cheat-sheet"]],
+  ["Prompt engineering", "Learn module: Introduction to prompt engineering with GitHub Copilot. Know zero-shot vs few-shot and the 4 S's (single, specific, short, surround).", "Rewrite three vague prompts from this week into specific ones and compare the output.", ["Prompt engineering docs", GH.d + "concepts/prompting-and-context/prompt-engineering"]],
+  // Week 2
+  ["Copilot across environments", "Learn module: GitHub Copilot across environments (IDE, Chat, GitHub.com, command line).", "Use Copilot Chat on github.com to explain one file in a public repo.", ["Copilot Fundamentals Part 1", GH.p1]],
+  ["Copilot CLI", "Read the Copilot CLI concept page and quickstart: install, interactive vs one-off use, approving tools, sessions.", "Install it and use it to write a shell script and tidy a folder.", ["Copilot CLI quickstart", GH.d + "get-started/cli-quickstart"]],
+  ["Agent mode and Copilot Edits", "Learn module: Building applications with GitHub Copilot agent mode.", "Use agent mode to add one REST endpoint plus a test to a Spring Boot project. Review every diff before accepting.", ["Copilot Fundamentals Part 2", GH.p2]],
+  ["Custom instructions and prompt files", "Read about repository instructions (.github/copilot-instructions.md), path-specific instructions and reusable prompt files.", "Add a copilot-instructions.md to one of your repos with your Java conventions.", ["Customization cheat sheet", GH.d + "reference/customization-cheat-sheet"]],
+  ["Model Context Protocol (MCP)", "Learn module: Introduction to MCP Server, plus the MCP concept page.", "Connect the GitHub MCP server in VS Code and ask Copilot about your issues.", ["MCP in Copilot", GH.d + "concepts/customizations/mcp"]],
+  // Week 3
+  ["Copilot cloud agent", "Learn module: Accelerate development with Copilot in the cloud. Know how to assign an issue to Copilot and how agent sessions work.", "Assign a small issue in a practice repo to Copilot and review its pull request.", ["About Copilot agents", GH.d + "concepts/agent-capabilities/about-agents/about-github-copilot-agents"]],
+  ["Code review and PR summaries", "Learn module: Leveling up code reviews and pull requests with GitHub Copilot.", "Request a Copilot review on one of your PRs and generate a PR summary.", ["Copilot code review", GH.d + "concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"]],
+  ["Copilot Spaces and Spark", "Learn module: Introduction to Copilot Spaces. Read what GitHub Spark is and who can use it.", "Create a Space with your project's docs and ask it questions.", ["Copilot Spaces", GH.d + "concepts/prompting-and-context/spaces"]],
+  ["Admin and org settings", "Learn module: Management and customization considerations with GitHub Copilot (policies, feature availability, audit log events, seat management via REST API).", "Note which settings live at enterprise vs organisation level; this is a common trick question.", ["Copilot Fundamentals Part 1", GH.p1]],
+  ["Data and architecture", "Learn how a suggestion is made: context gathering, prompt building, proxy filters (toxicity, secrets), model, post-processing, public code check. Know what data is kept for which plan.", "Read the risks and mitigations page.", ["Risks and mitigations", GH.d + "concepts/security-governance-and-network-settings/risks-and-mitigations"]],
+  // Week 4
+  ["Privacy and content exclusions", "Read content exclusion (who can set it, what it does and doesn't cover) and the public code filter / code referencing.", "Make a one-page cheat sheet of what each setting does.", ["Content exclusion", GH.d + "concepts/security-governance-and-network-settings/content-exclusion"]],
+  ["Productivity and testing", "Learn modules: Developer use cases for AI, and Develop unit tests using GitHub Copilot tools.", "Have Copilot write JUnit tests with edge cases for one service class; fix what it gets wrong.", ["Copilot Fundamentals Part 1", GH.p1]],
+  ["Practice assessment #2", "Take the official practice assessment again. Aim for 80% or more.", "For every wrong answer, find the doc page that explains it and add it to your notes.", ["Practice assessment", GH.practice]],
+  ["Fix weak domains", "Re-read your notes for the two lowest domains and redo those Learn units.", "Try the exam sandbox so the exam interface feels familiar.", ["Exam sandbox", GH.sandbox]],
+  ["Final check and book", "Take the practice assessment a final time. If you score 85% or more, book the exam for the next week.", "Skim the study guide change log for anything new since you started.", ["Book via the certification page", GH.cert]],
+];
+const GH_VIDEOS = [
+  ["GH-300 GitHub Copilot certification full course", "YouTube (several creators)", yt("GH-300 GitHub Copilot certification full course"), "Pick one recent upload (2026) so it covers agent mode, CLI and MCP"],
+  ["GitHub's official channel", "GitHub", "https://www.youtube.com/@GitHub", "Copilot feature launches, demos and GitHub Universe talks"],
+  ["Copilot in VS Code series", "Visual Studio Code", "https://www.youtube.com/@code", "Agent mode, MCP, custom instructions, straight from the VS Code team"],
+  ["GitHub Copilot agent mode tutorial", "YouTube search", yt("GitHub Copilot agent mode tutorial"), "For week 2, day 3"],
+  ["GitHub Copilot CLI tutorial", "YouTube search", yt("GitHub Copilot CLI tutorial"), "For week 2, day 2"],
+  ["Copilot coding agent: assign an issue to Copilot", "YouTube search", yt("GitHub Copilot coding agent assign issue pull request"), "For week 3, day 1"],
+  ["MCP servers with GitHub Copilot", "YouTube search", yt("GitHub Copilot MCP server VS Code tutorial"), "For week 2, day 5"],
+  ["Prompt engineering with GitHub Copilot", "YouTube search", yt("GitHub Copilot prompt engineering best practices"), "For week 1, day 5"],
+];
+const GH_DOCS = [
+  R("GH-300 certification page (book, price, renewal)", GH.cert, "official"),
+  R("GH-300 study guide: skills measured", GH.guide, "official"),
+  R("Free official practice assessment", GH.practice, "practice"),
+  R("Exam sandbox (try the exam interface)", GH.sandbox, "practice"),
+  R("Microsoft Learn: Copilot Fundamentals Part 1 (9 modules)", GH.p1, "course"),
+  R("Microsoft Learn: Copilot Fundamentals Part 2 (6 modules)", GH.p2, "course"),
+  R("GitHub Skills: Getting started with GitHub Copilot", "https://github.com/skills/getting-started-with-github-copilot", "practice"),
+  R("GitHub Copilot docs (home)", GH.d, "doc"),
+  R("About GitHub Copilot", GH.d + "get-started/about-github-copilot", "doc"),
+  R("Copilot plans", GH.d + "get-started/plans", "doc"),
+  R("Responsible use: inline suggestions", GH.d + "responsible-use/inline-suggestions", "doc"),
+  R("Responsible use: agents", GH.d + "responsible-use/agents", "doc"),
+  R("Custom instructions", GH.d + "concepts/prompting-and-context/custom-instructions", "doc"),
+  R("Copilot CLI", GH.d + "concepts/copilot-surfaces/copilot-cli", "doc"),
+  R("Exclude content from Copilot (how-to)", GH.d + "how-tos/configure-content-exclusion/exclude-content-from-copilot", "doc"),
+  R("Find code matching public code", GH.d + "how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code", "doc"),
 ];
 
 
@@ -770,6 +855,7 @@ const ALL = {
   projects: PROJECTS.flatMap(p => p.milestones.map((_, i) => `${p.key}-m${i}`)),
   interview: [...JAVA_QS.map((_, i) => "jq-" + i), ...STAR.map((_, i) => "star-" + i)],
   certs: CERTS.map((_, i) => "cert-" + i),
+  copilot: [...GH_DAYS.map((_, i) => "gh-d" + i), ...GH_DOMAINS.map((_, i) => "gh-dom" + i), ...GH_VIDEOS.map((_, i) => "gh-v" + i)],
   videos: VIDEOS.flatMap((g, gi) => g.items.map((_, i) => `vid-${gi}-${i}`)),
   resume: [...RESUME_FIXES.map((_, i) => "rf-" + i), ...LINKEDIN.map((_, i) => "li-" + i)],
 };
@@ -794,7 +880,7 @@ V.overview = () => {
   const cw = currentWeek();
   const heat = WEEKS.map(w => { const ids = weekIds(w); const p = pct(ids); const l = p === 0 ? 0 : p < 34 ? 1 : p < 67 ? 2 : p < 100 ? 3 : 4;
     return `<button data-week="${w.n}" data-l="${l}" class="${cw === w.n ? "now" : ""}" title="Week ${w.n}: ${esc(w.theme)} (${p}%)" aria-label="Week ${w.n}, ${p}% done">${w.n}</button>`; }).join("");
-  const areas = [["Roadmap tasks", "roadmap"], ["DSA problems", "dsa"], ["System design", "design"], ["Skills checklist", "skills"], ["Projects", "projects"], ["Interview prep", "interview"], ["Video courses", "videos"], ["Certifications", "certs"], ["Resume & LinkedIn", "resume"]];
+  const areas = [["Roadmap tasks", "roadmap"], ["DSA problems", "dsa"], ["System design", "design"], ["Skills checklist", "skills"], ["Projects", "projects"], ["Interview prep", "interview"], ["Video courses", "videos"], ["Certifications", "certs"], ["Copilot GH-300", "copilot"], ["Resume & LinkedIn", "resume"]];
   const bars = areas.map(([n, k]) => `<div class="barrow"><span>${n}</span><div class="t"><span style="width:${pct(ALL[k])}%"></span></div><span class="v mono">${count(ALL[k])}/${ALL[k].length}</span></div>`).join("");
   const wk = WEEKS[(cw || 1) - 1];
   const todo = weekIds(wk).map((id, i) => check(id, wk.tasks[i])).join("");
@@ -948,12 +1034,59 @@ V.videos = () => `<div class="stack"><span class="eyebrow">Video courses</span><
   <p class="lede">Hand-picked free courses and channels. Links open the creator's channel or the course on YouTube. Tick a course once you've finished it. Watch at 1.25–1.5× and code along; don't just watch.</p></div>
   <div class="grid2">${VIDEOS.map((g, gi) => `<div class="panel stack"><h3>${esc(g.topic)}</h3><div>${g.items.map(([t, by, url, note], i) => `<div class="prob" style="grid-template-columns:22px 1fr"><input type="checkbox" data-id="vid-${gi}-${i}" aria-label="Mark ${esc(t)} watched" ${state.done[`vid-${gi}-${i}`] ? "checked" : ""}><span style="min-width:0"><a href="${url}" target="_blank" rel="noopener" style="color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px">${esc(t)}</a><br><span class="src">${esc(by)}${note ? " · " + esc(note) : ""}</span></span></div>`).join("")}</div></div>`).join("")}</div>`;
 
-V.certs = () => { const tiers = ["Do first", "Strong add-on", "Situational", "Free"];
+V.certs = () => { const tiers = ["In progress", "Do first", "Strong add-on", "Situational", "Free"];
   return `<div class="stack"><span class="eyebrow">Certifications</span><h2>Which certifications are worth it for you</h2>
-  <p class="lede">Certifications help you get shortlisted, but projects and interviews get you the offer. With an hour a day, do just one: AWS SAA, studied in weeks 15–24. Add another only after you've switched, or if a target company asks for it. Prices are approximate; check the official page before booking.</p></div>
+  <p class="lede">Certifications help you get shortlisted, but projects and interviews get you the offer. With an hour a day, keep it to two: finish GitHub Copilot (GH-300), which you've already started and takes about 4 weeks, then AWS SAA in weeks 15–24. Add another only after you've switched, or if a target company asks for it. Prices are approximate; check the official page before booking.</p></div>
   ${tiers.map(t => `<div class="stack"><h3>${t}</h3><div class="grid2">${CERTS.map((c, i) => c.tier !== t ? "" : `<div class="panel stack"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><a href="${c.url}" target="_blank" rel="noopener" style="font:700 1.02rem var(--f-display);color:var(--fg)">${esc(c.name)}</a></div>
     <div class="tagrow"><span class="chip">${esc(c.by)}</span><span class="chip">${esc(c.cost)}</span><span class="chip acc">${esc(c.prep)}</span></div>
     <p style="font-size:.92rem">${esc(c.why)}</p>${check("cert-" + i, "Passed")}</div>`).join("")}</div></div>`).join("")}`; };
+
+V.copilot = () => {
+  const passId = "cert-" + (CERTS.length - 1);
+  const dayIds = GH_DAYS.map((_, i) => "gh-d" + i);
+  const weeks = [0, 1, 2, 3].map(w => {
+    const ids = dayIds.slice(w * 5, w * 5 + 5);
+    const names = ["Foundations, responsible AI, prompting", "Features: environments, CLI, agent mode, MCP", "Agents, code review, Spaces, admin, architecture", "Privacy, productivity, practice tests, book it"];
+    return `<details class="week" ${count(ids) < ids.length && (w === 0 || count(dayIds.slice(0, w * 5)) === w * 5) ? "open" : ""}>
+      <summary><span class="wk-n mono">W${w + 1}</span><span class="wk-meta"><span class="ph">GH-300 · week ${w + 1}</span><h3>${names[w]}</h3></span><span class="wk-prog ${count(ids) === ids.length ? "full" : ""}">${count(ids)}/${ids.length}</span></summary>
+      <div class="body">${ids.map((id, j) => { const [t, core, extra, [ll, lu]] = GH_DAYS[w * 5 + j];
+        return `<div style="padding:6px 0;border-bottom:1px solid var(--line)">${check(id, `Day ${w * 5 + j + 1}: ${t}`)}
+          <p style="margin:2px 0 0 30px;font-size:.9rem"><b>30 min:</b> ${esc(core)}</p>
+          <p style="margin:2px 0 0 30px;font-size:.9rem;color:var(--muted)"><b>+30 min if you have it:</b> ${esc(extra)}</p>
+          <p style="margin:2px 0 4px 30px;font-size:.88rem"><a href="${lu}" target="_blank" rel="noopener">${esc(ll)}</a></p></div>`; }).join("")}</div></details>`; }).join("");
+  return `<div class="stack"><span class="eyebrow">Certification · in progress</span><h2>GitHub Copilot certification (GH-300)</h2>
+  <p class="lede">GH-300 tests whether you can use GitHub Copilot well and responsibly: its features across IDE, CLI and GitHub.com, agents and MCP, prompt engineering, how it handles your data, and the privacy and admin settings around it. It's an intermediate exam and very doable in 4 weeks at 30–60 minutes a day. Tick days, domains and videos as you go; progress saves with the rest of the site.</p></div>
+
+  <div class="grid2">
+    <div class="panel stack"><h3>Exam at a glance</h3><dl class="kv">${GH_FACTS.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+      ${check(passId, "Passed GH-300")}</div>
+    <div class="panel stack"><h3>Skills measured (tick when you can explain it and have tried it)</h3>
+      <div>${GH_DOMAINS.map(([n, w, d], i) => `<div style="padding:4px 0">${check("gh-dom" + i, `${n} (${w})`)}<p style="margin:0 0 0 30px;font-size:.86rem;color:var(--muted)">${esc(d)}</p></div>`).join("")}</div></div>
+  </div>
+
+  <div class="stack"><h3>4-week daily plan (weekdays, 30–60 minutes)</h3>
+    <p class="lede" style="font-size:.92rem">Each day has a 30-minute core task and an optional 30-minute hands-on extra. On a 30-minute day, do only the core. To keep the main roadmap alive, use the Copilot task as your topic block and keep the 30-minute DSA problem on days you have the full hour. Weekends are free; use one to catch up if you fell behind.</p>
+    ${weeks}</div>
+
+  <div class="panel stack"><h3>Videos</h3><p class="lede" style="font-size:.9rem">There's no single official GH-300 video course, so pair the Microsoft Learn paths with these. Search links show the newest uploads first; prefer videos from 2026, since Copilot features change often.</p>
+    <div class="grid2" style="gap:0 16px">${GH_VIDEOS.map(([t, by, url, note], i) => `<div class="prob" style="grid-template-columns:22px 1fr"><input type="checkbox" data-id="gh-v${i}" aria-label="Mark ${esc(t)} watched" ${state.done["gh-v" + i] ? "checked" : ""}><span style="min-width:0"><a href="${url}" target="_blank" rel="noopener" style="color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px">${esc(t)}</a><br><span class="src">${esc(by)}${note ? " · " + esc(note) : ""}</span></span></div>`).join("")}</div></div>
+
+  <div class="panel res"><h3 style="margin-bottom:8px">Study material, official docs and practice</h3>${GH_DOCS.map(resLink).join("")}</div>
+
+  <div class="grid2">
+    <div class="panel stack"><h3>Exam tips</h3><ul class="dots">
+      <li>Learn the plan differences (Free, Pro, Pro+, Business, Enterprise). Several questions hinge on which plan or level has a feature.</li>
+      <li>Know where each setting lives: personal, organisation or enterprise, and who can change it.</li>
+      <li>Content exclusion and the public code filter are easy marks if you know exactly what they do and don't cover.</li>
+      <li>Read every question for "most appropriate" or "first step". Two answers are often plausible.</li>
+      <li>Use the official practice assessment as your benchmark; third-party question dumps are often out of date.</li></ul></div>
+    <div class="panel stack"><h3>After you pass</h3><ul class="dots">
+      <li>Accept the Credly badge and add it to LinkedIn under Licences &amp; certifications</li>
+      <li>Add "GitHub Copilot (GH-300)" to the Certifications line of your resume</li>
+      <li>Mention it in interviews with a concrete example: how you use Copilot and how you verify its output</li>
+      <li>Set a reminder to renew for free on Microsoft Learn before it expires</li></ul></div>
+  </div>`;
+};
 
 V.resume = () => `<div class="stack"><span class="eyebrow">Resume & LinkedIn</span><h2>Resume checklist</h2>
   <p class="lede">Changes that make a resume scan better for MNC recruiters and ATS filters. Tick each one when it's done.</p></div>
